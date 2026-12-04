@@ -11,6 +11,7 @@ public class GrpcClient {
     private static final String DEFAULT_RPC_TIMEOUT_SECONDS = "5";
     private static final long CHANNEL_SHUTDOWN_TIMEOUT_SECONDS = 5;
     private static final String PING_MESSAGE = "Ping";
+    private static final String JSON_MESSAGE_FORMAT = "{%n  \"message\": \"%s\"%n}%n";
 
     public static void main(String[] args) throws InterruptedException {
         String host = args.length > 0 ? args[0] : System.getenv().getOrDefault("GRPC_HOST", DEFAULT_HOST);
@@ -18,7 +19,7 @@ public class GrpcClient {
         long rpcTimeoutSeconds = Long.parseLong(System.getenv().getOrDefault("GRPC_RPC_TIMEOUT_SECONDS", DEFAULT_RPC_TIMEOUT_SECONDS));
         ManagedChannel channel = ManagedChannelBuilder.forAddress(host, port).usePlaintext().build();
         try {
-            System.out.println(sendPing(channel, rpcTimeoutSeconds).getMessage());
+            System.out.printf(JSON_MESSAGE_FORMAT, sendPing(channel, rpcTimeoutSeconds).getMessage());
         } finally {
             channel.shutdownNow().awaitTermination(CHANNEL_SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         }
