@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "PingEvent",
+  "namespace": "epam.grpckafka.avro",
+  "fields": [
+    { "name": "message", "type": "string" }
+  ]
+}
